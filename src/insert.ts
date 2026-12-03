@@ -7,7 +7,7 @@ const defaultCustomBlockContent = `const { useState } = React;
 
 const Component = () => {
   return (
-    <div className="rounded-tau-md bg-sunken p-6 text-tau-body text-ink-1">
+    <div className="rounded-tau-md border border-line-1 p-6 text-tau-body text-ink-1">
       
     </div>
   );
