@@ -4,8 +4,10 @@ import type {} from "./augmentations";
 import {
   defineEditorElement as defineElement,
   defineEditorExtension as defineExtension,
+  type EditorDragPreviewData,
   type EditorElementRenderProps as ElementRenderProps,
 } from "@tau/plugins";
+import { t } from "./i18n";
 
 import type { CustomBlockElement } from "./types";
 
@@ -31,7 +33,16 @@ const customBlockExtension = defineExtension({
       dataVersion: 1,
       collaboration: { textFields: ["content"] },
       kind: "block",
-      drag: true,
+      drag: {
+        self: true,
+        children: true,
+        preview: (element): EditorDragPreviewData => {
+          const label = t("block.title");
+          return element.content.trim()
+            ? { label, text: element.content, variant: "code", icon: "code" }
+            : { label, icon: "code" };
+        },
+      },
       isVoid: true,
       isEmpty: element => element.content === "",
       render: ({ attributes, element, children }: ElementRenderProps<CustomBlockElement>) => (
